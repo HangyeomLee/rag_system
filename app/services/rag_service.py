@@ -34,7 +34,7 @@ class RAGService:
     def get_embedding(self, text: str):
         """Gemini 임베딩 모델을 사용하여 텍스트를 벡터화합니다."""
         result = genai.embed_content(
-            model="models/embedding-001",
+            model="models/gemini-embedding-001",
             content=text,
             task_type="retrieval_query"
         )
@@ -54,20 +54,20 @@ class RAGService:
 
             # 2. 유사 문서 검색
             distances, indices = self.index.search(q_vector, k=3)
-            
+
             context_list = []
             for idx in indices[0]:
                 if idx != -1:
                     context_list.append(self.chunks[idx])
-            
+
             context = "\n".join(context_list)
 
             # 3. Gemini Pro를 사용하여 답변 생성
-            model = genai.GenerativeModel("gemini-1.5-flash")
+            model = genai.GenerativeModel("gemini-flash-latest")
             prompt = f"""
             당신은 질문에 답변하는 도우미입니다. 아래 제공된 문맥(Context)만을 사용하여 질문에 답변하세요.
             만약 답을 모른다면 모른다고 말하고, 억지로 답변을 지어내지 마세요.
-            최대한 친절하고 상세하게 한국어로 답변해 주세요.
+            최대한 친절하고 상세하게 답변해주시고, 질문자가 사용한 언어로 답변해 주세요.
 
             [Context]
             {context}
@@ -77,11 +77,10 @@ class RAGService:
 
             [Answer]
             """
-            
+
             response = model.generate_content(prompt)
             return response.text
 
         except Exception as e:
             return f"오류가 발생했습니다: {str(e)}"
-
 rag_service = RAGService()

@@ -46,7 +46,7 @@ def ingest():
     print("임베딩 생성 중...")
     for chunk in chunks:
         result = genai.embed_content(
-            model="models/embedding-001",
+            model="models/gemini-embedding-001",
             content=chunk,
             task_type="retrieval_document"
         )
