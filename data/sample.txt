@@ -1,27 +1,42 @@
-This document is a basic user guide for customers using the mobile banking application.
+# KB Kookmin Bank Frequently Asked Questions (FAQ)
 
-1. Sign Up and Login
-When users launch the app for the first time, they must sign up or log in.
-During sign-up, users are required to complete mobile phone verification.
-After verification, users can create a user ID and password.
-If the password is entered incorrectly more than five times, the account will be temporarily locked.
+## Accounts and Banking
 
-2. Account Overview
-After logging in, users can view all of their bank accounts on the home screen.
-By selecting an account, users can check transaction history for up to the last three months.
-Each transaction displays the date, amount, and transaction type.
+### Q: How do I open a deposit account?
+A: You can open a deposit account at KB Kookmin Bank by visiting a branch or through non-face-to-face identity verification via the KB Star Banking app. A valid ID (resident registration card, driver's license, etc.) is required. For minors, a legal guardian (parent) must accompany them, and additional documents such as a family relationship certificate may be required.
 
-3. Money Transfer
-Users can transfer money to another bank account.
-To make a transfer, users must enter the recipient’s bank name and account number.
-The default daily transfer limit is 10,000,000 KRW.
-Users can change the transfer limit in the settings menu.
+### Q: How do I apply for internet banking?
+A: You can apply for internet banking by visiting your nearest branch. You must bring your ID. After applying, you can issue a joint certificate (formerly public certificate) or a financial certificate and register it on the KB Star Banking app or website to use the service.
 
-4. Security and Authentication
-For security purposes, the app requires additional authentication for sensitive actions such as money transfers.
-Authentication methods may include a PIN, fingerprint, or face recognition.
-Users are advised not to share their login credentials with others.
+### Q: I forgot my account password. What should I do?
+A: If you enter your account password incorrectly more than 5 times, your transactions will be restricted. If you forgot your password, you must visit your nearest branch with your ID to reset it. Some password resets may also be possible through non-face-to-face identity verification on the KB Star Banking app.
 
-5. Customer Support
-If users experience issues while using the app, they can contact customer support through the app.
-Support is available via chat or phone during business hours.
+### Q: I lost my bankbook or card. How do I report it?
+A: If you lose your bankbook, card, seal, or OTP, you must immediately report it to the customer center (1588-9999) or via the KB Star Banking app. Once the loss report is received, withdrawals from the corresponding account will be suspended to prevent damage.
+
+## Loans
+
+### Q: What are the conditions for getting a personal loan?
+A: Personal loan eligibility and limits are determined by comprehensively evaluating your credit score, income, employment information, existing debt, etc. Proof of employment and income documents are required, and detailed information can be found in the loan menu of the KB Star Banking app or by consulting a branch.
+
+### Q: How is the interest rate for a home mortgage loan determined?
+A: The interest rate for a home mortgage loan is determined by adding a spread to the base rate (e.g., COFIX) and deducting preferential rates. The interest rate may vary depending on your credit rating, loan term, repayment method, and bank transaction history.
+
+### Q: How are loan principal and interest repayments made?
+A: Loan principal and interest are debited from the auto-debit account on the agreed-upon date each month. Repayment methods include equal installment repayment of principal and interest, equal installment repayment of principal, and lump-sum repayment at maturity, which can be selected when applying for the loan.
+
+## Foreign Exchange
+
+### Q: How can I send money overseas?
+A: Overseas remittances can be made by visiting a branch, through internet banking, or via the KB Star Banking app. The recipient's English name, address, contact information, and bank details (bank name, bank code, account number) must be accurate. Remittance limits and fees vary depending on the country and remittance method.
+
+### Q: Where can I exchange currency?
+A: Currency exchange is available at most branches for major currencies (USD, JPY, EUR, etc.). Using the 'Currency Wallet' service on the KB Star Banking app allows you to exchange currency at preferred rates at your desired time and conveniently pick up foreign currency at airports or designated branches when needed.
+
+## KB Star Banking (App)
+
+### Q: I want to change the transfer limit on the KB Star Banking app.
+A: For security purposes, increasing the transfer limit requires non-face-to-face identity verification and OTP (or security card) authentication, and in some cases, a branch visit may be required. Decreasing the limit can be processed relatively easily within the app.
+
+### Q: I want to renew my joint certificate (public certificate).
+A: You can renew your joint certificate starting 30 days before its expiration date. Renewal is possible through simple information entry and authentication in the authentication center menu of the KB Kookmin Bank website or KB Star Banking app.

@@ -6,7 +6,7 @@ router = APIRouter()
 
 @router.post("/question", response_model=QuestionResponse)
 def ask_question(request: QuestionRequest):
-    # RAG 서비스 호출하여 답변 생성
+    # Call RAG service to generate answer
     answer = rag_service.get_answer(request.question)
     
     return QuestionResponse(

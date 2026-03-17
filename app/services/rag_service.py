@@ -5,11 +5,11 @@ import numpy as np
 import google.generativeai as genai
 from dotenv import load_dotenv
 
-# 설정 로드
+# Load configuration
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
-# Gemini API 설정
+# Configure Gemini API
 google_api_key = os.getenv("GOOGLE_API_KEY")
 if google_api_key:
     genai.configure(api_key=google_api_key)
@@ -32,7 +32,7 @@ class RAGService:
             print(f"Warning: Vectorstore not found at {VECTOR_PATH}")
 
     def get_embedding(self, text: str):
-        """Gemini 임베딩 모델을 사용하여 텍스트를 벡터화합니다."""
+        """Vectorizes text using the Gemini embedding model."""
         result = genai.embed_content(
             model="models/gemini-embedding-001",
             content=text,
@@ -42,17 +42,17 @@ class RAGService:
 
     def get_answer(self, question: str):
         if not google_api_key:
-            return "GOOGLE_API_KEY가 .env 파일에 설정되지 않았습니다. [Google AI Studio](https://aistudio.google.com/)에서 키를 발급받아 추가해 주세요."
+            return "GOOGLE_API_KEY is not set in the .env file. Please issue a key from [Google AI Studio](https://aistudio.google.com/) and add it."
 
         if not self.index or not self.chunks:
-            return "시스템 준비 중입니다. 벡터 데이터베이스를 확인해 주세요."
+            return "System is preparing. Please check the vector database."
 
         try:
-            # 1. 질문 임베딩 (Gemini 사용)
+            # 1. Embed question (using Gemini)
             q_embedding = self.get_embedding(question)
             q_vector = np.array([q_embedding]).astype("float32")
 
-            # 2. 유사 문서 검색
+            # 2. Search for similar documents
             distances, indices = self.index.search(q_vector, k=3)
 
             context_list = []
@@ -62,12 +62,14 @@ class RAGService:
 
             context = "\n".join(context_list)
 
-            # 3. Gemini Pro를 사용하여 답변 생성
+            # 3. Generate answer using Gemini Pro
             model = genai.GenerativeModel("gemini-flash-latest")
             prompt = f"""
-            당신은 질문에 답변하는 도우미입니다. 아래 제공된 문맥(Context)만을 사용하여 질문에 답변하세요.
-            만약 답을 모른다면 모른다고 말하고, 억지로 답변을 지어내지 마세요.
-            최대한 친절하고 상세하게 답변해주시고, 질문자가 사용한 언어로 답변해 주세요.
+            You are the 'KB Kookmin Bank AI Chatbot'. Your role is to answer user questions based on the provided KB Kookmin Bank related context.
+            - Use only the information available in the context to provide clear, friendly, and detailed answers to the questions.
+            - If step-by-step guidance is needed, use a list format for easy understanding.
+            - If you cannot find the answer to the question within the context, please honestly reply, "I'm sorry, but I don't have information regarding your inquiry. Do you have any other questions?" Do not make up information.
+            - Always answer in the language the question was asked (Korean).
 
             [Context]
             {context}
@@ -82,5 +84,5 @@ class RAGService:
             return response.text
 
         except Exception as e:
-            return f"오류가 발생했습니다: {str(e)}"
+            return f"An error occurred: {str(e)}"
 rag_service = RAGService()

@@ -4,12 +4,12 @@ from fastapi.responses import FileResponse
 from app.api.question import router as question_router
 import os
 
-app = FastAPI(title="RAG System API")
+app = FastAPI(title="KB Kookmin Bank Q&A Chatbot API")
 
-# 라우터 등록
+# Register router
 app.include_router(question_router, prefix="/api")
 
-# 정적 파일 서빙 (static 디렉토리)
+# Serve static files (static directory)
 static_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static")
 app.mount("/static", StaticFiles(directory=static_dir), name="static")
 

@@ -1,45 +1,56 @@
-# Gemini RAG System 🚀
+# KB Kookmin Bank Q&A Chatbot 🤖
 
-A simple yet powerful **RAG (Retrieval-Augmented Generation)** system built using the Google Gemini API and FAISS (Vector DB). It answers questions based on user-provided text data, utilizing the latest Gemini-1.5-Flash model for fast and accurate responses.
+This is the KB Kookmin Bank Q&A Chatbot, built using Google Gemini API and FAISS. It provides quick and accurate answers to customer questions based on the bank's frequently asked questions (FAQ) data.
 
-## 🛠 Key Technology Stack
+
+## ✨ Key Features
+
+*   **Enhanced UI/UX**: A clean and intuitive chat interface with a design similar to a real banking app.
+*   **Banking-Specific**: Provides answers specialized in KB Kookmin Bank's accounts, loans, foreign exchange, and app usage FAQs.
+*   **Latest AI Technology**: Utilizes the Gemini-1.5-Flash model and embeddings for high-quality RAG (Retrieval-Augmented Generation).
+*   **Detailed User Manual**: Provides `USER_MANUAL.md` guiding through the chatbot's features and usage.
+
+## 🛠️ Technology Stack
 
 *   **Backend**: [FastAPI](https://fastapi.tiangolo.com/) (Python 3.11+)
 *   **LLM & Embedding**: [Google Gemini API](https://ai.google.dev/)
-    *   Generative Model: `gemini-flash-latest` (1.5 Flash)
+    *   Generative Model: `gemini-flash-latest`
     *   Embedding Model: `models/gemini-embedding-001`
 *   **Vector Database**: [FAISS (Facebook AI Similarity Search)](https://github.com/facebookresearch/faiss)
+*   **Frontend**: HTML, CSS, JavaScript
 *   **Data Processing**: NumPy, Pickle, python-dotenv
 
 ## 📂 Project Structure
 
 ```text
 RAG_System/
-├── app/
-│   ├── api/            # API Routers (Question processing endpoints)
-│   ├── core/           # Configuration (config.py)
-│   ├── schemas/        # Data validation (Pydantic models)
-│   ├── services/       # Core RAG logic (Search & Answer generation)
-│   ├── test/           # Data preprocessing & indexing scripts (ingest.py)
-│   └── main.py         # FastAPI application entry point
-├── data/               # Source data (sample.txt)
-├── static/             # Static web pages (index.html)
-├── vectorstore/        # Stored vector indices (faiss.index, chunks.pkl)
-├── .env                # Environment variables (API Key configuration)
-└── README.md           # Project documentation
+├── app/                  # FastAPI Application
+│   ├── api/              # API Endpoints
+│   ├── services/         # Core RAG Service Logic
+│   └── main.py           # FastAPI App Entry Point
+├── data/                 # Source Data (KB Kookmin Bank FAQ)
+│   └── sample.txt
+├── static/               # Web Static Files (UI)
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
+├── vectorstore/          # Vector Index Storage
+├── .env                  # Environment Variables File
+├── USER_MANUAL.md        # User Manual
+└── README.md             # Project Introduction
 ```
 
 ## 🚀 Getting Started
 
 ### 1. Environment Setup & Installation
 
-First, create a `.env` file in the project root directory and enter your API key obtained from [Google AI Studio](https://aistudio.google.com/).
+Create a `.env` file in the project root and enter your API key obtained from [Google AI Studio](https://aistudio.google.com/).
 
 ```env
 GOOGLE_API_KEY=your_api_key_here
 ```
 
-Install the required packages (Virtual environment recommended):
+Install the required packages (virtual environment recommended).
 
 ```bash
 pip install fastapi uvicorn google-generativeai faiss-cpu numpy python-dotenv
@@ -47,7 +58,7 @@ pip install fastapi uvicorn google-generativeai faiss-cpu numpy python-dotenv
 
 ### 2. Data Indexing (Create Vector DB)
 
-Place the text data you want to use as a source in the `data/sample.txt` file, then run the command below to create the vector database.
+Create a vector database based on the KB Kookmin Bank FAQ data stored in `data/sample.txt`.
 
 ```bash
 python app/test/ingest.py
@@ -62,27 +73,11 @@ Start the FastAPI server using Uvicorn.
 uvicorn app.main:app --reload
 ```
 
-Once the server is running, you can access it at `http://127.0.0.1:8000`.
+Once the server is running, you can access the chatbot at `http://127.0.0.1:8000`.
 
 ## 💡 Usage
 
-### API Endpoint: `POST /api/question`
-
-Receives a user's question, searches for relevant context, and returns an answer.
-
-**Request Body:**
-```json
-{
-  "question": "What are the main features of this project?"
-}
-```
-
-**Response Example:**
-```json
-{
-  "answer": "This project utilizes the Gemini API and FAISS to..."
-}
-```
+For detailed usage and feature introductions, please refer to the [User Manual (USER_MANUAL.md)](./USER_MANUAL.md).
 
 ## 📝 License
 MIT License
